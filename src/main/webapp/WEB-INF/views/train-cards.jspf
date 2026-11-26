@@ -1,0 +1,12 @@
+<div class="cards train-cards" data-trains>
+<c:forEach items="${trainCards}" var="r">
+<article class="panel train-card" data-fare="${r.fare}" data-available="${r.available}" data-departure="${r.departure_time}">
+  <p class="eyebrow"><c:out value="${r.train_number}"/> · <c:out value="${r.train_type}"/></p>
+  <h3><c:out value="${r.train_name}"/></h3>
+  <div class="itinerary"><div><strong><c:out value="${r.origin}"/></strong><time datetime="${r.departure_time}"><c:out value="${r.departure_label}"/></time></div>
+  <div class="duration"><c:out value="${r.duration_label}"/><span aria-hidden="true">────→</span></div>
+  <div><strong><c:out value="${r.destination}"/></strong><time datetime="${r.arrival_time}"><c:out value="${r.arrival_label}"/></time></div></div>
+  <div class="train-price"><span><strong>₹<c:out value="${r.fare}"/></strong> per person</span><span class="availability ${r.available == 0 ? 'sold-out' : ''}"><c:choose><c:when test="${r.available == 0}">Sold out</c:when><c:otherwise><c:out value="${r.available}"/> seats left</c:otherwise></c:choose></span></div>
+  <c:choose><c:when test="${signedIn}"><a class="button" href="${app}/trip?schedule=${r.schedule_id}">View train and seats</a></c:when>
+  <c:otherwise><a class="button" href="${app}/login?schedule=${r.schedule_id}">Sign in to book</a></c:otherwise></c:choose>
+</article></c:forEach></div>

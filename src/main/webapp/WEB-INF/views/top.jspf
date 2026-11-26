@@ -1,0 +1,14 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RailEase · Railway Reservation</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/rail.css?v=6">
+<script defer src="${pageContext.request.contextPath}/assets/rail.js?v=6"></script></head><body>
+<header><nav class="shell" aria-label="Main navigation"><a class="brand" href="${app}/"><span class="brand-mark" aria-hidden="true"><span></span></span> RailEase</a>
+<div class="navlinks"><c:choose><c:when test="${signedIn}">
+<a href="${app}/">Find trains</a><a href="${app}/bookings">Bookings</a>
+<c:if test="${isAdmin}"><a href="${app}/admin">Operations</a></c:if>
+<form action="${app}/logout" method="post"><input type="hidden" name="csrf" value="${sessionScope.csrf}"><button class="quiet">Sign out</button></form>
+</c:when><c:otherwise><a href="${app}/">Find trains</a><a href="${app}/admin/login">Admin sign in</a><a class="account-link" href="${app}/login">Passenger sign in</a><a class="button nav-register" href="${app}/register">Create account</a></c:otherwise></c:choose></div>
+</nav></header>

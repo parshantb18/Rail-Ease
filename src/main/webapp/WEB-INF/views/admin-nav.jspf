@@ -1,0 +1,6 @@
+<details class="admin-nav" open>
+<summary>Operations menu</summary>
+<nav aria-label="Administration">
+<a href="${app}/admin">Overview</a><a href="${app}/bookings">All bookings</a><a href="${app}/">Assisted booking</a><a href="${app}/admin/payments">Payments</a>
+<c:forEach items="${['users','trains','stations','routes','schedules','seats']}" var="section"><a href="${app}/admin/manage?entity=${section}"><c:out value="${section}"/></a></c:forEach>
+</nav></details>
